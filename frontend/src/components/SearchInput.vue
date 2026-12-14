@@ -31,7 +31,7 @@
   });
 
   onMounted(() => {
-    if (props.autofocus) root.value?.querySelector('input')?.focus();
+    focus();
   });
 
   onBeforeUnmount(() => {
@@ -41,6 +41,11 @@
   function clear(): void {
     query.value = '';
     emit('search', '');
+    focus();
+  }
+
+  function focus(): void {
+    if (props.autofocus) root.value?.querySelector('input')?.focus();
   }
 </script>
 
